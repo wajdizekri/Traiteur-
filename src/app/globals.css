@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #263a1c;
+  --color-forest-deep: #1b2a14;
+  --color-olive: #465a32;
+  --color-cream: #f8f0e3;
+  --color-sand: #efe3cd;
+  --color-gold: #c99a42;
+  --color-gold-light: #e2c07e;
+  --color-ivory: #fffdf8;
+  --color-ink: #2b2a24;
+  --color-muted: #6f6a5c;
+
+  --font-serif: var(--font-cormorant), "Georgia", serif;
+  --font-sans: var(--font-manrope), "Segoe UI", system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 30px -12px rgb(38 58 28 / 0.18);
+  --shadow-card: 0 18px 45px -20px rgb(38 58 28 / 0.35);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-forest;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    @apply bg-gold/30 text-forest;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-semibold tracking-[0.28em] text-gold uppercase;
+  }
+  .field {
+    @apply w-full rounded-xl border border-forest/15 bg-ivory px-4 py-3 text-sm text-ink transition outline-none placeholder:text-muted/70 focus:border-gold focus:ring-4 focus:ring-gold/15;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold tracking-wide text-forest/80 uppercase;
+  }
+}
+
+/* Subtle Tunisian-inspired geometric pattern used on dark sections */
+.pattern-zellige {
+  background-image:
+    radial-gradient(circle at 25% 25%, rgb(201 154 66 / 0.08) 2px, transparent 2.5px),
+    radial-gradient(circle at 75% 75%, rgb(201 154 66 / 0.08) 2px, transparent 2.5px),
+    linear-gradient(45deg, transparent 48%, rgb(201 154 66 / 0.05) 49%, rgb(201 154 66 / 0.05) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgb(201 154 66 / 0.05) 49%, rgb(201 154 66 / 0.05) 51%, transparent 52%);
+  background-size: 36px 36px;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
